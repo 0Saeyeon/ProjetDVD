@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ajouter un DVD</title>
+</head>
+<body>
+
+<h1>Ajouter un DVD</h1>
+
+<form method="post" action="/ProjetDVD/dvd/ajouter">
+
+    <label>Titre français :</label>
+    <input type="text" name="titreFrancais" required>
+
+    <label>Titre original :</label>
+    <input type="text" name="titreOriginal">
+
+    <label>Année de sortie :</label>
+    <input type="number" name="anneeSortie" required>
+
+    <label>Catégorie :</label>
+    <select name="categorie" th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></select>
+
+    <label>Durée (minutes) :</label>
+    <input type="number" name="dureeMinutes">
+
+    <label>DVD original :</label>
+    <input type="checkbox" name="dvdOriginal">
+
+    <label>Format :</label>
+    <input type="text" name="format">
+
+    <label>Langue :</label>
+    <input type="text" name="langue">
+
+    <label>Nombre de disques :</label>
+    <input type="number" name="nbDisques">
+
+    <label>Producteur :</label>
+    <input type="text" name="producteur">
+
+    <label>Réalisateur :</label>
+    <input type="text" name="realisateur">
+
+    <label>Acteurs principaux :</label>
+    <textarea name="acteursPrincipaux"></textarea>
+
+    <label>Résumé :</label>
+    <textarea name="resume"></textarea>
+
+    <label>Sous-titres :</label>
+    <input type="text" name="sousTitres">
+
+    <label>Version étendue :</label>
+    <input type="checkbox" name="versionEtendue">
+
+    <label>Visible à tous :</label>
+    <input type="checkbox" name="visibleATous">
+
+    <label>Image pochette (URL) :</label>
+    <input type="text" name="imagePochette">
+
+    <button type="submit">Ajouter</button>
+</form>
+
+</body>
+</html>

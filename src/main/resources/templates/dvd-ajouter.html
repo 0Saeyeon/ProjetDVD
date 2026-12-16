@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ajouter un DVD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+        }
+
+        .required {
+            color: #c62828;
+        }
+
+        .error-message {
+    background-color: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #212529;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #000;
+        }
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d6d8db;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Ajouter un DVD</h1>
+
+        <div class="error-message"
+             th:if="${erreur != null}"
+             th:text="${erreur}">
+        </div>
+
+        <form method="post"
+              action="/ProjetDVD/dvd/ajouter"
+              id="dvdForm">
+
+            <!-- Titre français -->
+            <div class="form-group">
+                <label for="titreFrancais">
+                    Titre français :
+                    <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="titreFrancais"
+                       name="titreFrancais"
+                       maxlength="255"
+                       required
+                       placeholder="Ex. : Intouchables"
+                       title="Le titre français est obligatoire.">
+            </div>
+
+            <!-- Titre original -->
+            <div class="form-group">
+                <label for="titreOriginal">
+                    Titre original :
+                </label>
+
+                <input type="text"
+                       id="titreOriginal"
+                       name="titreOriginal"
+                       maxlength="255"
+                       placeholder="Titre original du film">
+            </div>
+
+            <!-- Année de sortie -->
+            <div class="form-group">
+                <label for="anneeSortie">
+                    Année de sortie :
+                </label>
+
+                <input type="number"
+                       id="anneeSortie"
+                       name="anneeSortie"
+                       min="1888"
+                       max="2100"
+                       step="1"
+                       placeholder="Ex. : 2024"
+                       title="Entrez une année entre 1888 et 2100.">
+            </div>
+
+            <!-- Catégorie -->
+            <div class="form-group">
+                <label for="categorie">
+                    Catégorie :
+                </label>
+
+                <select id="categorie"
+                        name="categorie">
+
+                    <option value="">
+                        -- Choisir une catégorie --
+                    </option>
+
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat}"
+                            th:text="${cat}">
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Durée -->
+            <div class="form-group">
+                <label for="dureeMinutes">
+                    Durée (minutes) :
+                </label>
+
+                <input type="number"
+                       id="dureeMinutes"
+                       name="dureeMinutes"
+                       min="1"
+                       max="10000"
+                       step="1"
+                       placeholder="Ex. : 120"
+                       title="Entrez la durée en minutes.">
+            </div>
+
+            <!-- DVD original -->
+            <div class="checkbox-group">
+                <input type="checkbox"
+                       id="dvdOriginal"
+                       name="dvdOriginal">
+
+                <label for="dvdOriginal">
+                    DVD original
+                </label>
+            </div>
+
+            <!-- Format -->
+            <div class="form-group">
+                <label for="format">
+                    Format :
+                </label>
+
+                <input type="text"
+                       id="format"
+                       name="format"
+                       placeholder="Ex. DVD, Blu-ray">
+            </div>
+
+            <!-- Langue -->
+            <div class="form-group">
+                <label for="langue">
+                    Langue :
+                </label>
+
+                <input type="text"
+                       id="langue"
+                       name="langue"
+                       placeholder="Ex. Français">
+            </div>
+
+            <!-- Nombre de disques -->
+            <div class="form-group">
+                <label for="nbDisques">
+                    Nombre de disques :
+                </label>
+
+                <input type="number"
+                       id="nbDisques"
+                       name="nbDisques"
+                       min="1"
+                       max="100"
+                       step="1"
+                       title="Entrez un nombre de disques entre 1 et 100.">
+            </div>
+
+            <!-- Producteur -->
+            <div class="form-group">
+                <label for="producteur">
+                    Producteur :
+                </label>
+
+                <input type="text"
+                       id="producteur"
+                       name="producteur"
+                       maxlength="255"
+                       placeholder="Nom du producteur">
+            </div>
+
+            <!-- Réalisateur -->
+            <div class="form-group">
+                <label for="realisateur">
+                    Réalisateur :
+                </label>
+
+                <input type="text"
+                       id="realisateur"
+                       name="realisateur"
+                       maxlength="255"
+                       placeholder="Nom du réalisateur">
+            </div>
+
+            <!-- Acteurs principaux -->
+            <div class="form-group">
+                <label for="acteursPrincipaux">
+                    Acteurs principaux :
+                </label>
+
+                <textarea id="acteursPrincipaux"
+                          name="acteursPrincipaux"
+                          maxlength="2000"
+                          placeholder="Ex. Acteur 1, Acteur 2, Acteur 3"></textarea>
+            </div>
+
+            <!-- Résumé -->
+            <div class="form-group">
+                <label for="resume">
+                    Résumé :
+                </label>
+
+                <textarea id="resume"
+                          name="resume"
+                          maxlength="3000"
+                          placeholder="Résumé du film..."></textarea>
+
+            </div>
+
+            <!-- Sous-titres -->
+            <div class="form-group">
+                <label for="sousTitres">
+                    Sous-titres :
+                </label>
+
+                <input type="text"
+                       id="sousTitres"
+                       name="sousTitres"
+                       placeholder="Ex. Français, Anglais">
+            </div>
+
+            <div class="form-group">
+                <label for="supplement1">Supplément 1</label>
+                <input type="text"
+                       id="supplement1"
+                       name="supplement1"
+                       maxlength="500"
+                       placeholder="Ex. : Scènes supprimées">
+            </div>
+
+            <div class="form-group">
+                <label for="supplement2">Supplément 2</label>
+                <input type="text"
+                       id="supplement2"
+                       name="supplement2"
+                       maxlength="500"
+                       placeholder="Ex. : Fin alternative">
+            </div>
+
+            <div class="form-group">
+                <label for="supplement3">Supplément 3</label>
+                <input type="text"
+                       id="supplement3"
+                       name="supplement3"
+                       maxlength="500"
+                       placeholder="Ex. : Coulisses du tournage">
+            </div>
+
+            <!-- Version étendue -->
+            <div class="checkbox-group">
+                <input type="checkbox"
+                       id="versionEtendue"
+                       name="versionEtendue">
+
+                <label for="versionEtendue">
+                    Version étendue
+                </label>
+            </div>
+
+            <!-- Visible à tous -->
+            <div class="checkbox-group">
+                <input type="checkbox"
+                       id="visibleATous"
+                       name="visibleATous">
+
+                <label for="visibleATous">
+                    Visible à tous
+                </label>
+            </div>
+
+            <!-- Image pochette -->
+            <div class="form-group">
+                <label for="imagePochette">
+                    Image pochette (URL) :
+                </label>
+
+                <input type="url"
+                       id="imagePochette"
+                       name="imagePochette"
+                       maxlength="1000"
+                       placeholder="https://..."
+                       title="Entrez une URL valide pour la pochette.">
+            </div>
+
+            <!-- Boutons -->
+            <div class="buttons">
+
+                <a href="/ProjetDVD/dvd/liste"
+                   class="btn btn-secondary">
+                    ← Retour à la liste
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Ajouter le DVD
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("dvdForm").addEventListener("submit", function (event) {
+        const titre = document.getElementById("titreFrancais");
+
+        if (titre.value.trim() === "") {
+            event.preventDefault();
+            titre.setCustomValidity(
+                "Le titre français est obligatoire."
+            );
+            titre.reportValidity();
+            return;
+        }
+
+        titre.setCustomValidity("");
+    });
+
+    document.getElementById("titreFrancais").addEventListener("input", function () {
+        this.setCustomValidity("");
+    });
+</script>
+
+</body>
+</html>

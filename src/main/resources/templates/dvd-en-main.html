@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mes DVD actuellement en main</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f3f4f6;
+
+            color: #111827;
+        }
+
+        .header {
+            background: #111827;
+
+            color: white;
+
+            padding: 25px 40px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+
+            font-size: 28px;
+        }
+
+        .user {
+            color: #d1d5db;
+
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+
+            margin: 35px auto;
+
+            padding: 0 25px;
+        }
+
+        .top-actions {
+            margin-bottom: 25px;
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 12px 18px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .btn-back {
+            background: #e5e7eb;
+
+            color: #111827;
+        }
+
+        .btn-back:hover {
+            background: #d1d5db;
+        }
+
+        .info {
+            background: #dbeafe;
+
+            color: #1e40af;
+
+            padding: 15px 18px;
+
+            border-radius: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        .empty {
+            background: white;
+
+            padding: 50px 30px;
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            box-shadow:
+                    0 5px 20px
+                    rgba(0, 0, 0, 0.06);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #6b7280;
+        }
+
+        .dvd-grid {
+            display: grid;
+
+            grid-template-columns:
+                    repeat(auto-fill, minmax(280px, 1fr));
+
+            gap: 22px;
+        }
+
+        .dvd-card {
+            background: white;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            box-shadow:
+                    0 5px 20px
+                    rgba(0, 0, 0, 0.07);
+
+            transition:
+                    transform 0.2s,
+                    box-shadow 0.2s;
+        }
+
+        .dvd-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                    0 8px 25px
+                    rgba(0, 0, 0, 0.10);
+        }
+
+        .poster {
+            height: 220px;
+
+            background: #e5e7eb;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 65px;
+
+            overflow: hidden;
+        }
+
+        .poster img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .dvd-content {
+            padding: 20px;
+        }
+
+        .dvd-title {
+            font-size: 21px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+        .original-title {
+            color: #6b7280;
+
+            margin-bottom: 15px;
+        }
+
+        .dvd-info {
+            margin-top: 10px;
+
+            font-size: 14px;
+
+            color: #4b5563;
+
+            line-height: 1.7;
+        }
+
+        .badge {
+            display: inline-block;
+
+            margin-top: 12px;
+
+            padding: 7px 10px;
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        .card-actions {
+            margin-top: 20px;
+        }
+
+        .btn-view {
+            display: inline-block;
+
+            background: #2563eb;
+
+            color: white;
+
+            padding: 10px 15px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .btn-view:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<header class="header">
+
+    <div class="header-content">
+
+        <h1>
+            📀 Mes DVD actuellement en main
+        </h1>
+
+        <div class="user">
+
+            👤
+
+            <span th:text="${utilisateurConnecte.prenom}">
+                Utilisateur
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- RETOUR -->
+
+    <div class="top-actions">
+
+        <a href="/ProjetDVD/dvd/liste"
+           class="btn btn-back">
+
+            ← Retour à la collection
+
+        </a>
+
+    </div>
+
+
+    <div class="info">
+
+        📀 Cette page affiche les DVD
+        que vous avez actuellement en main.
+
+    </div>
+
+
+    <!-- AUCUN DVD -->
+
+    <div class="empty"
+         th:if="${dvds == null or dvds.isEmpty()}">
+
+        <div class="empty-icon">
+            📭
+        </div>
+
+        <h2>
+            Aucun DVD actuellement en main
+        </h2>
+
+        <p>
+            Vous n'avez actuellement pris aucun DVD.
+        </p>
+
+    </div>
+
+
+    <!-- LISTE DES DVD -->
+
+    <div class="dvd-grid"
+         th:if="${dvds != null and !dvds.isEmpty()}">
+
+        <div th:if="${totalPages > 1}"
+             style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:15px;
+        margin-top:30px;
+     ">
+
+            <a th:if="${aPagePrecedente}"
+               th:href="'/ProjetDVD/dvd/en-main?page=' + ${pagePrecedente}"
+               class="btn btn-back">
+                ← Précédent
+            </a>
+
+
+            <span style="
+        background:white;
+        padding:12px 18px;
+        border-radius:8px;
+        font-weight:bold;
+    ">
+        Page
+        <span th:text="${page}">1</span>
+        sur
+        <span th:text="${totalPages}">1</span>
+    </span>
+
+
+            <a th:if="${aPageSuivante}"
+               th:href="'/ProjetDVD/dvd/en-main?page=' + ${pageSuivante}"
+               class="btn btn-back">
+                Suivant →
+            </a>
+
+        </div>
+
+
+        <div class="dvd-card"
+             th:each="dvd : ${dvds}">
+
+
+            <!-- POCHETTE -->
+
+            <div class="poster">
+
+                <img th:if="${dvd.imagePochette != null
+                            and !dvd.imagePochette.isEmpty()}"
+                     th:src="${dvd.imagePochette}"
+                     alt="Pochette du DVD">
+
+
+                <span th:if="${dvd.imagePochette == null
+                             or dvd.imagePochette.isEmpty()}">
+
+                    🎬
+
+                </span>
+
+            </div>
+
+
+            <div class="dvd-content">
+
+
+                <!-- TITRE FRANÇAIS -->
+
+                <div class="dvd-title"
+                     th:text="${dvd.titreFrancais}">
+
+                    Titre du DVD
+
+                </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+</body>
+
+</html>

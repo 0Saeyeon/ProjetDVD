@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modifier un DVD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            background: #374151;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .back:hover {
+            background: #4b5563;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+
+            box-shadow:
+                    0 2px 12px
+                    rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .error-message {
+    background-color: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <h1>🎬 Ma collection DVD</h1>
+
+    <a href="/ProjetDVD/dvd/liste"
+       class="back">
+        ← Retour à la liste
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <div class="card">
+
+        <h2>Modifier un DVD</h2>
+
+        <div class="error-message"
+             th:if="${erreur != null}"
+             th:text="${erreur}">
+        </div>
+
+        <form method="post"
+              action="/ProjetDVD/dvd/modifier"
+              id="dvdForm">
+
+            <!-- ID -->
+            <input type="hidden"
+                   name="id"
+                   th:value="${dvd.id}">
+
+
+            <!-- Titre français -->
+            <div class="form-group">
+
+                <label for="titreFrancais">
+                    Titre français
+                    <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="titreFrancais"
+                       name="titreFrancais"
+                       th:value="${dvd.titreFrancais}"
+                       maxlength="255"
+                       required
+                       title="Le titre français est obligatoire.">
+
+            </div>
+
+
+            <!-- Titre original -->
+            <div class="form-group">
+
+                <label for="titreOriginal">
+                    Titre original
+                </label>
+
+                <input type="text"
+                       id="titreOriginal"
+                       name="titreOriginal"
+                       th:value="${dvd.titreOriginal}"
+                       maxlength="255"
+                       title="Titre original du film.">
+
+            </div>
+
+
+            <!-- Année -->
+            <div class="form-group">
+
+                <label for="anneeSortie">
+                    Année de sortie
+                </label>
+
+                <input type="number"
+                       id="anneeSortie"
+                       name="anneeSortie"
+                       min="1888"
+                       max="2100"
+                       step="1"
+                       th:value="${dvd.anneeSortie}"
+                       title="Entrez une année entre 1888 et 2100.">
+
+            </div>
+
+
+            <!-- Catégorie -->
+            <div class="form-group">
+
+                <label for="categorie">
+                    Catégorie
+                </label>
+
+                <select id="categorie"
+                        name="categorie">
+
+                    <option value="">
+                        -- Choisir une catégorie --
+                    </option>
+
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat}"
+                            th:text="${cat}"
+                            th:selected="${cat == dvd.categorie}">
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Durée -->
+            <div class="form-group">
+
+                <label for="dureeMinutes">
+                    Durée (minutes)
+                </label>
+
+                <input type="number"
+                       id="dureeMinutes"
+                       name="dureeMinutes"
+                       min="1"
+                       max="10000"
+                       step="1"
+                       th:value="${dvd.dureeMinutes}"
+                       title="Entrez la durée en minutes.">
+
+            </div>
+
+
+            <!-- DVD original -->
+            <div class="checkbox-group">
+
+                <input type="checkbox"
+                       id="dvdOriginal"
+                       name="dvdOriginal"
+                       th:checked="${dvd.dvdOriginal}">
+
+                <label for="dvdOriginal">
+                    DVD original
+                </label>
+
+            </div>
+
+
+            <!-- Format -->
+            <div class="form-group">
+
+                <label for="format">
+                    Format
+                </label>
+
+                <input type="text"
+                       id="format"
+                       name="format"
+                       maxlength="255"
+                       th:value="${dvd.format}"
+                       placeholder="Ex. DVD, Blu-ray">
+
+            </div>
+
+
+            <!-- Langue -->
+            <div class="form-group">
+
+                <label for="langue">
+                    Langue
+                </label>
+
+                <input type="text"
+                       id="langue"
+                       name="langue"
+                       maxlength="255"
+                       th:value="${dvd.langue}"
+                       placeholder="Ex. Français">
+
+            </div>
+
+
+            <!-- Nombre de disques -->
+            <div class="form-group">
+
+                <label for="nbDisques">
+                    Nombre de disques
+                </label>
+
+                <input type="number"
+                       id="nbDisques"
+                       name="nbDisques"
+                       min="1"
+                       max="100"
+                       step="1"
+                       th:value="${dvd.nbDisques}"
+                       title="Entrez un nombre entre 1 et 100.">
+
+            </div>
+
+
+            <!-- Producteur -->
+            <div class="form-group">
+
+                <label for="producteur">
+                    Producteur
+                </label>
+
+                <input type="text"
+                       id="producteur"
+                       name="producteur"
+                       maxlength="255"
+                       th:value="${dvd.producteur}">
+
+            </div>
+
+
+            <!-- Réalisateur -->
+            <div class="form-group">
+
+                <label for="realisateur">
+                    Réalisateur
+                </label>
+
+                <input type="text"
+                       id="realisateur"
+                       name="realisateur"
+                       maxlength="255"
+                       th:value="${dvd.realisateur}">
+
+            </div>
+
+
+            <!-- Acteurs -->
+            <div class="form-group">
+
+                <label for="acteursPrincipaux">
+                    Acteurs principaux
+                </label>
+
+                <textarea id="acteursPrincipaux"
+                          name="acteursPrincipaux"
+                          maxlength="2000"
+                          placeholder="Ex. Acteur 1, Acteur 2, Acteur 3"
+                          th:text="${dvd.acteursPrincipaux}"></textarea>
+            </div>
+
+
+            <!-- Résumé -->
+            <div class="form-group">
+
+                <label for="resume">
+                    Résumé
+                </label>
+
+                <textarea id="resume"
+                          name="resume"
+                          maxlength="3000"
+                          placeholder="Résumé du film..."
+                          th:text="${dvd.resume}"></textarea>
+
+            </div>
+
+
+            <!-- Sous-titres -->
+            <div class="form-group">
+
+                <label for="sousTitres">
+                    Sous-titres
+                </label>
+
+                <input type="text"
+                       id="sousTitres"
+                       name="sousTitres"
+                       maxlength="255"
+                       th:value="${dvd.sousTitres}"
+                       placeholder="Ex. Français, Anglais">
+
+            </div>
+
+
+            <!-- Version étendue -->
+            <div class="checkbox-group">
+
+                <input type="checkbox"
+                       id="versionEtendue"
+                       name="versionEtendue"
+                       th:checked="${dvd.versionEtendue}">
+
+                <label for="versionEtendue">
+                    Version étendue
+                </label>
+
+            </div>
+
+
+            <!-- Visible à tous -->
+            <div class="checkbox-group">
+
+                <input type="checkbox"
+                       id="visibleATous"
+                       name="visibleATous"
+                       th:checked="${dvd.visibleATous}">
+
+                <label for="visibleATous">
+                    Visible à tous
+                </label>
+
+            </div>
+
+
+            <!-- Image -->
+            <div class="form-group">
+
+                <label for="imagePochette">
+                    Image pochette (URL)
+                </label>
+
+                <input type="url"
+                       id="imagePochette"
+                       name="imagePochette"
+                       maxlength="1000"
+                       th:value="${dvd.imagePochette}"
+                       placeholder="https://..."
+                       title="Entrez une URL HTTP ou HTTPS valide.">
+
+            </div>
+
+            <div class="form-group">
+                <label for="supplement1">Supplément 1</label>
+                <input type="text"
+                       id="supplement1"
+                       name="supplement1"
+                       maxlength="500"
+                       th:value="${dvd.supplement1}"
+                       placeholder="Ex. : Scènes supprimées">
+            </div>
+
+            <div class="form-group">
+                <label for="supplement2">Supplément 2</label>
+                <input type="text"
+                       id="supplement2"
+                       name="supplement2"
+                       maxlength="500"
+                       th:value="${dvd.supplement2}"
+                       placeholder="Ex. : Fin alternative">
+            </div>
+
+            <div class="form-group">
+                <label for="supplement3">Supplément 3</label>
+                <input type="text"
+                       id="supplement3"
+                       name="supplement3"
+                       maxlength="500"
+                       th:value="${dvd.supplement3}"
+                       placeholder="Ex. : Coulisses du tournage">
+            </div>
+
+            <!-- Boutons -->
+            <div class="buttons">
+
+                <a href="/ProjetDVD/dvd/liste"
+                   class="btn btn-secondary">
+                    Annuler
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    💾 Enregistrer les modifications
+                </button>
+
+            </div>
+
+        </form>
+
+
+    </div>
+
+</main>
+
+<script>
+    document.getElementById("dvdForm").addEventListener("submit", function (event) {
+
+        const titre =
+            document.getElementById("titreFrancais");
+
+        if (titre.value.trim() === "") {
+
+            event.preventDefault();
+
+            titre.setCustomValidity(
+                "Le titre français est obligatoire."
+            );
+
+            titre.reportValidity();
+            return;
+        }
+
+        titre.setCustomValidity("");
+    });
+
+    document.getElementById("titreFrancais")
+        .addEventListener("input", function () {
+            this.setCustomValidity("");
+        });
+</script>
+
+</body>
+</html>

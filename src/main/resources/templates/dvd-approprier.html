@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Confirmer l'appropriation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 48px;
+        }
+
+        h1 {
+            margin: 10px 0;
+        }
+
+        .intro {
+            color: #64748b;
+        }
+
+        .dvd-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .cover {
+            width: 220px;
+            min-height: 300px;
+            background: #e5e7eb;
+            border-radius: 12px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder {
+            font-size: 65px;
+        }
+
+        .dvd-title {
+            margin-top: 0;
+            font-size: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .info {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            word-break: break-word;
+        }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        .section h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .text-block {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .supplements {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .supplement {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .transfer {
+            margin-top: 30px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .transfer h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .transfer-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .holder {
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .holder-name {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .arrow {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .confirmation {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            margin-top: 35px;
+            padding-top: 25px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cancel {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .confirm {
+            background: #16a34a;
+            color: white;
+        }
+
+        .confirm:hover {
+            background: #15803d;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        @media (max-width: 750px) {
+
+            .dvd-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cover {
+                margin: auto;
+            }
+
+            .info-grid,
+            .supplements {
+                grid-template-columns: 1fr;
+            }
+
+            .transfer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn,
+            form,
+            form button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- ============================= -->
+        <!-- EN-TÊTE -->
+        <!-- ============================= -->
+
+        <div class="header">
+
+            <div class="icon">
+                🤝
+            </div>
+
+            <h1>Confirmer l'appropriation</h1>
+
+            <p class="intro">
+                Vérifiez les informations du DVD
+                avant de confirmer le changement de détenteur.
+            </p>
+
+        </div>
+
+
+        <div class="dvd-layout">
+
+            <!-- ============================= -->
+            <!-- POCHETTE -->
+            <!-- ============================= -->
+
+            <div class="cover">
+
+                <img th:if="${dvd.imagePochette != null
+                            and !dvd.imagePochette.isBlank()}"
+                     th:src="${dvd.imagePochette}"
+                     alt="Pochette du DVD">
+
+                <div th:unless="${dvd.imagePochette != null
+                                and !dvd.imagePochette.isBlank()}"
+                     class="placeholder">
+                    🎬
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- INFORMATIONS -->
+            <!-- ============================= -->
+
+            <div>
+
+                <h2 class="dvd-title"
+                    th:text="${dvd.titreFrancais}">
+                    Titre du DVD
+                </h2>
+
+                <div class="info-grid">
+
+                    <div class="info">
+                        <span class="label">Titre original</span>
+
+                        <span class="value"
+                              th:text="${dvd.titreOriginal != null
+                              ? dvd.titreOriginal
+                              : 'Non précisé'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Année de sortie</span>
+
+                        <span class="value"
+                              th:text="${dvd.anneeSortie != null
+                              ? dvd.anneeSortie
+                              : 'Non précisée'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Catégorie</span>
+
+                        <span class="value"
+                              th:text="${dvd.categorie != null
+                              ? dvd.categorie
+                              : 'Non précisée'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Durée</span>
+
+                        <span class="value"
+                              th:text="${dvd.dureeMinutes != null
+                              ? dvd.dureeMinutes + ' minutes'
+                              : 'Non précisée'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">DVD original</span>
+
+                        <span class="value"
+                              th:text="${dvd.dvdOriginal
+                              ? 'Oui'
+                              : 'Non'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Format</span>
+
+                        <span class="value"
+                              th:text="${dvd.format != null
+                              ? dvd.format
+                              : 'Non précisé'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Langue</span>
+
+                        <span class="value"
+                              th:text="${dvd.langue != null
+                              ? dvd.langue
+                              : 'Non précisée'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Nombre de disques</span>
+
+                        <span class="value"
+                              th:text="${dvd.nbDisques != null
+                              ? dvd.nbDisques
+                              : 'Non précisé'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Producteur</span>
+
+                        <span class="value"
+                              th:text="${dvd.producteur != null
+                              ? dvd.producteur
+                              : 'Non précisé'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Réalisateur</span>
+
+                        <span class="value"
+                              th:text="${dvd.realisateur != null
+                              ? dvd.realisateur
+                              : 'Non précisé'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Sous-titres</span>
+
+                        <span class="value"
+                              th:text="${dvd.sousTitres != null
+                              ? dvd.sousTitres
+                              : 'Aucun'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Version étendue</span>
+
+                        <span class="value"
+                              th:text="${dvd.versionEtendue
+                              ? 'Oui'
+                              : 'Non'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Visible à tous</span>
+
+                        <span class="value"
+                              th:text="${dvd.visibleATous
+                              ? 'Oui'
+                              : 'Non'}">
+                        </span>
+                    </div>
+
+
+                    <div class="info">
+                        <span class="label">Propriétaire</span>
+
+                        <span class="value"
+                              th:text="${dvd.proprietaire != null
+                              ? dvd.proprietaire.prenom
+                              : 'Non précisé'}">
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- ACTEURS -->
+        <!-- ============================= -->
+
+        <div class="section">
+
+            <h2>Acteurs principaux</h2>
+
+            <div class="text-block"
+                 th:text="${dvd.acteursPrincipaux != null
+                 ? dvd.acteursPrincipaux
+                 : 'Non précisés'}">
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- RÉSUMÉ -->
+        <!-- ============================= -->
+
+        <div class="section">
+
+            <h2>Résumé</h2>
+
+            <div class="text-block"
+                 th:text="${dvd.resume != null
+                 ? dvd.resume
+                 : 'Aucun résumé'}">
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- SUPPLÉMENTS -->
+        <!-- ============================= -->
+
+        <div class="section">
+
+            <h2>🎁 Suppléments</h2>
+
+            <div class="supplements">
+
+                <div class="supplement">
+                    <span class="label">Supplément 1</span>
+
+                    <span th:text="${dvd.supplement1 != null
+                    ? dvd.supplement1
+                    : 'Aucun'}">
+                    </span>
+                </div>
+
+
+                <div class="supplement">
+                    <span class="label">Supplément 2</span>
+
+                    <span th:text="${dvd.supplement2 != null
+                    ? dvd.supplement2
+                    : 'Aucun'}">
+                    </span>
+                </div>
+
+
+                <div class="supplement">
+                    <span class="label">Supplément 3</span>
+
+                    <span th:text="${dvd.supplement3 != null
+                    ? dvd.supplement3
+                    : 'Aucun'}">
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- DERNIÈRE MISE À JOUR -->
+        <!-- ============================= -->
+
+        <div class="section">
+
+            <h2>Dernière mise à jour</h2>
+
+            <div class="info-grid">
+
+                <div class="info">
+
+                    <span class="label">
+                        Effectuée par
+                    </span>
+
+                    <span th:text="${dvd.derniereMiseAJourPar != null
+                    ? dvd.derniereMiseAJourPar
+                    : 'Non précisé'}">
+                    </span>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span class="label">
+                        Date
+                    </span>
+
+                    <span th:text="${dvd.derniereMiseAJourLe != null
+                    ? dvd.derniereMiseAJourLe
+                    : 'Non précisée'}">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- CHANGEMENT DE DÉTENTEUR -->
+        <!-- ============================= -->
+
+        <div class="transfer">
+
+            <h2>Changement de détenteur</h2>
+
+            <div class="transfer-grid">
+
+                <div class="holder">
+
+                    <span class="label">
+                        Actuellement en main de
+                    </span>
+
+                    <span class="holder-name"
+                          th:text="${dvd.emprunteur != null
+                          ? dvd.emprunteur.prenom
+                          : 'Personne'}">
+                        Personne
+                    </span>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="holder">
+
+                    <span class="label">
+                        Après confirmation
+                    </span>
+
+                    <span class="holder-name"
+                          th:text="${utilisateurConnecte.prenom}">
+                        Utilisateur
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="confirmation">
+
+                Voulez-vous confirmer que ce DVD
+                est maintenant en votre possession ?
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- ACTIONS -->
+        <!-- ============================= -->
+
+        <div class="actions">
+
+            <a href="/ProjetDVD/dvd/liste"
+               class="btn cancel">
+                ← Annuler et retourner à la liste
+            </a>
+
+
+            <form method="post"
+                  action="/ProjetDVD/dvd/approprier">
+
+                <input type="hidden"
+                       name="id"
+                       th:value="${dvd.id}">
+
+                <button type="submit"
+                        class="btn confirm">
+                    🤝 Confirmer l'appropriation
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
