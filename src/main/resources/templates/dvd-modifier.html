@@ -1,218 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Modifier un DVD</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f6f8;
-            color: #1f2937;
-        }
-
-        .header {
-            background: #111827;
-            color: white;
-            padding: 20px 40px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 26px;
-        }
-
-        .back {
-            color: white;
-            text-decoration: none;
-            background: #374151;
-            padding: 10px 16px;
-            border-radius: 7px;
-        }
-
-        .back:hover {
-            background: #4b5563;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 900px;
-            margin: 35px auto;
-        }
-
-        .card {
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-
-            box-shadow:
-                    0 2px 12px
-                    rgba(0, 0, 0, 0.08);
-        }
-
-        .card h2 {
-            margin-top: 0;
-            margin-bottom: 30px;
-            text-align: center;
-            font-size: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        input[type="text"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 11px 12px;
-
-            border: 1px solid #d1d5db;
-            border-radius: 7px;
-
-            font-size: 15px;
-        }
-
-        textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #2563eb;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .checkbox-group label {
-            margin: 0;
-        }
-
-        .required {
-            color: #dc2626;
-        }
-
-        .error-message {
-    background-color: #ffebee;
-    color: #b71c1c;
-    border: 1px solid #ef9a9a;
-    padding: 12px 15px;
-    border-radius: 7px;
-    margin-bottom: 20px;
-    font-weight: bold;
-}
-
-        .buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .btn {
-            padding: 12px 22px;
-            border: none;
-            border-radius: 7px;
-
-            font-size: 16px;
-            font-weight: bold;
-
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-        }
-
-        .btn-secondary {
-            background: #e5e7eb;
-            color: #1f2937;
-        }
-
-        .btn-secondary:hover {
-            background: #d1d5db;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1d4ed8;
-        }
-
-        @media (max-width: 600px) {
-            .header {
-                padding: 18px 20px;
-            }
-
-            .container {
-                width: 95%;
-                margin: 20px auto;
-            }
-
-            .card {
-                padding: 20px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modifier un DVD · ProjetDVD</title>
+    <link rel="stylesheet" th:href="${(contextPath != null ? contextPath : '/ProjetDVD') + '/css/projetdvd.css'}" href="/ProjetDVD/css/projetdvd.css">
 </head>
-
-<body>
-
-<header class="header">
-
-    <h1>🎬 Ma collection DVD</h1>
-
-    <a href="/ProjetDVD/dvd/liste"
-       class="back">
-        ← Retour à la liste
-    </a>
-
-</header>
+<body class="form-screen">
+<header th:replace="~{layout :: navigation('collection')}"></header>
 
 
-<main class="container">
+<main class="shell form-page">
 
     <div class="card">
 
-        <h2>Modifier un DVD</h2>
+        <h1>Modifier un DVD</h1>
 
-        <div class="error-message"
+        <div class="error-message" role="alert"
              th:if="${erreur != null}"
              th:text="${erreur}">
         </div>
@@ -518,6 +322,7 @@
                        th:value="${dvd.imagePochette}"
                        placeholder="https://..."
                        title="Entrez une URL HTTP ou HTTPS valide.">
+                <small class="field-help">Adresse HTTP ou HTTPS de la pochette.</small>
 
             </div>
 
@@ -561,7 +366,7 @@
 
                 <button type="submit"
                         class="btn btn-primary">
-                    💾 Enregistrer les modifications
+                     Enregistrer les modifications
                 </button>
 
             </div>
@@ -574,6 +379,13 @@
 </main>
 
 <script>
+    // Une pochette locale provenant de la base de démonstration a un chemin relatif.
+    // Le servlet exige une URL HTTP(S) : convertir uniquement les chemins locaux.
+    const coverField = document.getElementById("imagePochette");
+    if (coverField && /^\/(?!\/)/.test(coverField.value)) {
+        coverField.value = new URL(coverField.value, window.location.origin).href;
+    }
+
     document.getElementById("dvdForm").addEventListener("submit", function (event) {
 
         const titre =
@@ -599,6 +411,5 @@
             this.setCustomValidity("");
         });
 </script>
-
 </body>
 </html>

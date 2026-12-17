@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="header" th:fragment="navigation(active)" th:with="base=${contextPath != null ? contextPath : '/ProjetDVD'}">
+    <div class="shell header-inner">
+        <a class="brand" th:href="|${base}/dvd/liste|"><span class="brand-mark" aria-hidden="true">▶</span> ProjetDVD</a>
+        <nav class="header-nav" aria-label="Navigation principale">
+            <a class="nav-link" th:classappend="${active == 'collection' ? ' active' : ''}" th:attr="aria-current=${active == 'collection' ? 'page' : null}" th:href="|${base}/dvd/liste|">Collection</a>
+            <a class="nav-link" th:classappend="${active == 'main' ? ' active' : ''}" th:attr="aria-current=${active == 'main' ? 'page' : null}" th:href="|${base}/dvd/en-main|">Mes DVD en main</a>
+            <a class="nav-link" th:classappend="${active == 'autre' ? ' active' : ''}" th:attr="aria-current=${active == 'autre' ? 'page' : null}" th:href="|${base}/dvd/autre-utilisateur|">DVD d’un utilisateur</a>
+        </nav>
+        <div class="account">
+            <span class="account-name" th:if="${utilisateurConnecte != null}" th:text="${utilisateurConnecte.prenom}">Utilisateur</span>
+            <a class="logout" th:href="|${base}/logout|">Déconnexion</a>
+        </div>
+    </div>
+</header>
+</body>
+</html>

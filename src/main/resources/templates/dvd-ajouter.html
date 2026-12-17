@@ -1,167 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ajouter un DVD</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f6f8;
-            color: #333;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 850px;
-            margin: 40px auto;
-        }
-
-        .card {
-            background-color: white;
-            padding: 35px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
-        }
-
-        h1 {
-            margin-top: 0;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        input[type="text"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #555;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .checkbox-group label {
-            margin: 0;
-        }
-
-        .required {
-            color: #c62828;
-        }
-
-        .error-message {
-    background-color: #ffebee;
-    color: #b71c1c;
-    border: 1px solid #ef9a9a;
-    padding: 12px 15px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    font-weight: bold;
-}
-
-        .buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .btn {
-            padding: 12px 22px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background-color: #212529;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #000;
-        }
-
-        .btn-secondary {
-            background-color: #e9ecef;
-            color: #333;
-        }
-
-        .btn-secondary:hover {
-            background-color: #d6d8db;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                width: 95%;
-                margin: 20px auto;
-            }
-
-            .card {
-                padding: 20px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ajouter un DVD · ProjetDVD</title>
+    <link rel="stylesheet" th:href="${(contextPath != null ? contextPath : '/ProjetDVD') + '/css/projetdvd.css'}" href="/ProjetDVD/css/projetdvd.css">
 </head>
+<body class="form-screen">
+<header th:replace="~{layout :: navigation('collection')}"></header>
 
-<body>
-
-<div class="container">
+<main class="shell form-page">
 
     <div class="card">
 
         <h1>Ajouter un DVD</h1>
 
-        <div class="error-message"
+        <div class="error-message" role="alert"
              th:if="${erreur != null}"
              th:text="${erreur}">
         </div>
@@ -426,6 +280,7 @@
                        maxlength="1000"
                        placeholder="https://..."
                        title="Entrez une URL valide pour la pochette.">
+                <small class="field-help">Adresse HTTP ou HTTPS de la pochette.</small>
             </div>
 
             <!-- Boutons -->
@@ -447,9 +302,16 @@
 
     </div>
 
-</div>
+</main>
 
 <script>
+    // Une pochette locale provenant de la base de démonstration a un chemin relatif.
+    // Le servlet exige une URL HTTP(S) : convertir uniquement les chemins locaux.
+    const coverField = document.getElementById("imagePochette");
+    if (coverField && /^\/(?!\/)/.test(coverField.value)) {
+        coverField.value = new URL(coverField.value, window.location.origin).href;
+    }
+
     document.getElementById("dvdForm").addEventListener("submit", function (event) {
         const titre = document.getElementById("titreFrancais");
 
@@ -469,6 +331,5 @@
         this.setCustomValidity("");
     });
 </script>
-
 </body>
 </html>

@@ -1,809 +1,140 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Liste des DVD</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            color: #1f2937;
-        }
-
-        .header {
-            background: #111827;
-            color: white;
-            padding: 20px 40px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 26px;
-        }
-
-        .logout {
-            color: white;
-            text-decoration: none;
-            background: #dc2626;
-
-            padding: 10px 16px;
-            border-radius: 7px;
-        }
-
-        .logout:hover {
-            background: #b91c1c;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .toolbar {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-
-            box-shadow:
-                    0 2px 10px
-                    rgba(0, 0, 0, 0.08);
-        }
-
-        .search-form {
-            display: flex;
-            gap: 10px;
-            flex: 1;
-        }
-
-        .search-form input {
-            width: 100%;
-            max-width: 450px;
-
-            padding: 11px 14px;
-
-            border: 1px solid #d1d5db;
-            border-radius: 7px;
-
-            font-size: 15px;
-        }
-
-        button {
-            border: none;
-            border-radius: 7px;
-
-            padding: 11px 18px;
-
-            cursor: pointer;
-
-            background: #2563eb;
-            color: white;
-
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-
-        /* AJOUTER */
-
-        .add-button {
-            background: #16a34a;
-            color: white;
-
-            padding: 11px 18px;
-            border-radius: 7px;
-
-            text-decoration: none;
-            white-space: nowrap;
-
-            font-weight: bold;
-        }
-
-        .add-button:hover {
-            background: #15803d;
-        }
-
-
-        /* MES DVD EN MAIN */
-
-        .en-main-button {
-            background: #7c3aed;
-            color: white;
-
-            padding: 11px 18px;
-            border-radius: 7px;
-
-            text-decoration: none;
-            white-space: nowrap;
-
-            font-weight: bold;
-        }
-
-        .en-main-button:hover {
-            background: #6d28d9;
-        }
-
-
-        /* TABLE */
-
-        .table-container {
-            margin-top: 25px;
-
-            background: white;
-
-            border-radius: 12px;
-            overflow: hidden;
-
-            box-shadow:
-                    0 2px 10px
-                    rgba(0, 0, 0, 0.08);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th {
-            background: #f3f4f6;
-
-            text-align: left;
-
-            padding: 15px;
-        }
-
-        td {
-            padding: 15px;
-
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .action {
-            text-decoration: none;
-
-            margin-right: 12px;
-
-            font-weight: bold;
-        }
-
-        .voir {
-            color: #16a34a;
-        }
-
-        .modifier {
-            color: #2563eb;
-        }
-
-        .supprimer {
-            color: #dc2626;
-        }
-
-        .empty {
-            padding: 45px;
-
-            text-align: center;
-
-            color: #6b7280;
-        }
-
-                /* POCHETTE MINIATURE */
-
-        .pochette-cell {
-            width: 90px;
-            text-align: center;
-        }
-
-        .pochette-miniature {
-            width: 55px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid #d1d5db;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .pochette-absente {
-            width: 55px;
-            height: 80px;
-            margin: 0 auto;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: #e5e7eb;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-
-            font-size: 24px;
-        }
-
-
-        /* RESPONSIVE */
-
-        @media (max-width: 900px) {
-
-            .toolbar {
-                flex-wrap: wrap;
-            }
-
-            .search-form {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 700px) {
-
-            .toolbar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .search-form {
-                flex-direction: column;
-            }
-
-            .search-form input {
-                max-width: none;
-            }
-
-            .add-button,
-            .en-main-button {
-                text-align: center;
-            }
-
-            .header {
-                padding: 18px 20px;
-            }
-
-            .table-container {
-                overflow-x: auto;
-            }
-        }
-        .autre-user-button {
-    background: #0f766e;
-    color: white;
-
-    padding: 11px 18px;
-    border-radius: 7px;
-
-    text-decoration: none;
-    white-space: nowrap;
-
-    font-weight: bold;
-}
-
-.autre-user-button:hover {
-    background: #115e59;
-}
-
-        .tri-form {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.tri-form label {
-    font-weight: bold;
-    color: #374151;
-}
-
-.tri-form select {
-    padding: 11px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    background: white;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-        .pagination {
-    margin-top: 25px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 18px;
-}
-
-.page-button {
-    background: #2563eb;
-    color: white;
-
-    padding: 10px 16px;
-
-    border-radius: 7px;
-
-    text-decoration: none;
-
-    font-weight: bold;
-}
-
-.page-button:hover {
-    background: #1d4ed8;
-}
-
-.page-button.disabled {
-    background: #d1d5db;
-    color: #6b7280;
-
-    cursor: not-allowed;
-}
-
-.page-info {
-    background: white;
-
-    padding: 10px 16px;
-
-    border-radius: 7px;
-
-    box-shadow:
-            0 2px 8px
-            rgba(0, 0, 0, 0.06);
-
-}
-       .btn-retour-recherche {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 44px;
-    padding: 0 16px;
-
-    background-color: #4b5563;
-    color: white !important;
-
-    text-decoration: none !important;
-    font-weight: 700;
-    font-size: 14px;
-
-    border-radius: 7px;
-
-    /* IMPORTANT */
-    white-space: nowrap;
-    width: auto;
-    min-width: 190px;
-    flex: 0 0 auto;
-}
-
-.btn-retour-recherche:hover {
-    background-color: #374151;
-    color: white !important;
-}
-
-    </style>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Collection DVD · ProjetDVD</title>
+    <link rel="stylesheet" th:href="${(contextPath != null ? contextPath : '/ProjetDVD') + '/css/projetdvd.css'}" href="/ProjetDVD/css/projetdvd.css">
 </head>
-
 <body>
+<header th:replace="~{layout :: navigation('collection')}"></header>
 
-
-<!-- EN-TÊTE -->
-
-<header class="header">
-
-    <h1>
-        🎬 Ma collection DVD
-    </h1>
-
-    <a class="logout"
-       href="/ProjetDVD/logout">
-
-        Déconnexion
-
-    </a>
-
-</header>
-
-
-<main class="container">
-
-
-    <!-- BARRE D'OUTILS -->
-
-    <div class="toolbar">
-
-
-        <!-- RECHERCHE -->
-
-        <form class="search-form"
-              method="get"
-              action="/ProjetDVD/dvd/liste">
-
-            <input type="text"
-                   name="q"
-                   th:value="${recherche}"
-                   placeholder="Rechercher par titre français ou original...">
-
-            <button type="submit">
-                🔍 Rechercher
-            </button>
-
-        </form>
-        <a th:if="${recherche != null and !#strings.isEmpty(recherche)}"
-           href="/ProjetDVD/dvd/liste"
-           class="btn-retour-recherche">
-
-            ← Retour à tous les DVD
-
-        </a>
-
-        <form method="get"
-              action="/ProjetDVD/dvd/liste"
-              class="tri-form">
-
-            <!-- Conserve la recherche pendant un changement de tri -->
-
-            <input type="hidden"
-                   name="q"
-                   th:value="${recherche}">
-
-
-            <label for="tri">
-                Trier par :
-            </label>
-
-
-            <select id="tri"
-                    name="tri"
-                    onchange="this.form.submit()">
-
-                <option value="titre"
-                        th:selected="${tri == 'titre'}">
-
-                    Titre français
-
-                </option>
-
-
-                <option value="utilisateur"
-                        th:selected="${tri == 'utilisateur'}">
-
-                    Utilisateur
-
-                </option>
-
-
-                <option value="utilisateur-titre"
-                        th:selected="${tri == 'utilisateur-titre'}">
-
-                    Utilisateur + titre français
-
-                </option>
-
-            </select>
-
-        </form>
-
-
-        <!-- AJOUTER -->
-
-        <a class="add-button"
-           href="/ProjetDVD/dvd/ajouter">
-
-            ➕ Ajouter un DVD
-
-        </a>
-
-
-        <!-- MES DVD EN MAIN -->
-
-        <a class="en-main-button"
-           href="/ProjetDVD/dvd/en-main">
-
-            📀 Mes DVD en main
-
-        </a>
-
-        <a class="autre-user-button"
-           href="/ProjetDVD/dvd/autre-utilisateur">
-
-            👥 DVD d'un utilisateur
-
-        </a>
-
-    </div>
-
-
-    <!-- TABLEAU -->
-
-    <div class="table-container">
-
-
-        <!-- AUCUN DVD -->
-
-        <div class="empty"
-             th:if="${#lists.isEmpty(dvds)}">
-
-            Aucun DVD dans la collection.
-
+<main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+        <div>
+            <h1 id="page-title">Ma collection DVD</h1>
+            <p><strong th:text="${nombreTotal}">20</strong>
+                <span th:text="${recherche != null ? 'résultat(s) de recherche' : 'films dans la collection'}">films dans la collection</span>
+            </p>
         </div>
+        <a class="button primary add-button" th:href="|${contextPath}/dvd/ajouter|"><span aria-hidden="true">＋</span> Ajouter un DVD</a>
+    </section>
 
-        <div class="pagination"
-             th:if="${totalPages > 1}">
-
-
-            <!-- PRÉCÉDENT -->
-
-            <a th:if="${aPagePrecedente}"
-               class="page-button"
-               th:href="'/ProjetDVD/dvd/liste?page='
-                + ${pagePrecedente}
-                + '&tri=' + ${tri}
-                + (${recherche != null}
-                   ? '&q=' + ${recherche}
-                   : '')">
-
-                ← Précédent
-
-            </a>
-
-
-            <span th:unless="${aPagePrecedente}"
-                  class="page-button disabled">
-
-        ← Précédent
-
-    </span>
-
-
-            <!-- NUMÉRO DE PAGE -->
-
-            <div class="page-info">
-
-                Page
-
-                <strong th:text="${page}">
-                    1
-                </strong>
-
-                sur
-
-                <strong th:text="${totalPages}">
-                    1
-                </strong>
-
+    <section class="toolbar" aria-label="Recherche et affichage">
+        <form class="search-form" method="get" th:action="|${contextPath}/dvd/liste|">
+            <div class="search-group">
+                <label class="field-label" for="q">Rechercher</label>
+                <div class="search-box">
+                    <input type="search" id="q" name="q" th:value="${recherche}" placeholder="Titre français ou original…">
+                    <button class="button primary" type="submit">Rechercher</button>
+                </div>
             </div>
-
-
-            <!-- SUIVANT -->
-
-            <a th:if="${aPageSuivante}"
-               class="page-button"
-               th:href="'/ProjetDVD/dvd/liste?page='
-                + ${pageSuivante}
-                + '&tri=' + ${tri}
-                + (${recherche != null}
-                   ? '&q=' + ${recherche}
-                   : '')">
-
-                Suivant →
-
-            </a>
-
-
-            <span th:unless="${aPageSuivante}"
-                  class="page-button disabled">
-
-        Suivant →
-
-    </span>
-
+            <div class="sort-group">
+                <label class="field-label" for="tri">Trier par</label>
+                <select name="tri" id="tri" onchange="this.form.submit()">
+                    <option value="titre" th:selected="${tri == 'titre'}">Titre français</option>
+                    <option value="utilisateur" th:selected="${tri == 'utilisateur'}">Utilisateur</option>
+                    <option value="utilisateur-titre" th:selected="${tri == 'utilisateur-titre'}">Utilisateur + titre</option>
+                </select>
+            </div>
+        </form>
+        <div class="view-control" id="view-control" hidden>
+            <span class="field-label" id="view-label">Affichage</span>
+            <div class="segmented" role="group" aria-labelledby="view-label">
+                <button type="button" class="view-button" data-set-view="gallery" aria-pressed="true" aria-controls="collection">▦ Galerie</button>
+                <button type="button" class="view-button" data-set-view="list" aria-pressed="false" aria-controls="collection">☰ Liste</button>
+            </div>
         </div>
+    </section>
 
-
-        <!-- LISTE DES DVD -->
-
-        <table>
-
-            <thead>
-            <tr>
-
-                <th class="pochette-cell">
-                    Pochette
-                </th>
-
-                <th>
-                    Titre français
-                </th>
-
-                <th>
-                    En main de
-                </th>
-
-                <th>
-                    Actions
-                </th>
-
-            </tr>
-            </thead>
-
-
-            <tbody>
-
-            <tr th:each="dvd : ${dvds}">
-
-                <!-- ========================= -->
-                <!-- POCHETTE -->
-                <!-- ========================= -->
-
-                <td class="pochette-cell">
-
-                    <!-- Pochette disponible -->
-                    <img
-                            th:if="${dvd.imagePochette != null and !#strings.isEmpty(dvd.imagePochette)}"
-                            th:src="${dvd.imagePochette}"
-                            th:alt="'Pochette de ' + ${dvd.titreFrancais}"
-                            class="pochette-miniature"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-
-
-                    <!-- Image invalide -->
-                    <div
-                            th:if="${dvd.imagePochette != null and !#strings.isEmpty(dvd.imagePochette)}"
-                            class="pochette-absente"
-                            style="display:none;"
-                            title="Image indisponible">
-
-                        🎬
-
-                    </div>
-
-
-                    <!-- Aucune pochette -->
-                    <div
-                            th:if="${dvd.imagePochette == null or #strings.isEmpty(dvd.imagePochette)}"
-                            class="pochette-absente"
-                            title="Aucune pochette">
-
-                        🎬
-
-                    </div>
-
-                </td>
-
-
-                <!-- ========================= -->
-                <!-- TITRE FRANÇAIS -->
-                <!-- ========================= -->
-
-                <td th:text="${dvd.titreFrancais}">
-                    Titre
-                </td>
-
-
-                <!-- ========================= -->
-                <!-- UTILISATEUR AYANT LE DVD -->
-                <!-- EN MAIN -->
-                <!-- ========================= -->
-
-                <td>
-
-            <span
-                    th:if="${dvd.emprunteur != null}"
-                    th:text="${dvd.emprunteur.prenom}">
-                Utilisateur
-            </span>
-
-                    <span
-                            th:if="${dvd.emprunteur == null}">
-                Personne
-            </span>
-
-                </td>
-
-
-                <!-- ========================= -->
-                <!-- ACTIONS -->
-                <!-- ========================= -->
-
-                <td class="actions">
-
-                    <!-- ========================= -->
-                    <!-- VOIR : TOUJOURS DISPONIBLE -->
-                    <!-- ========================= -->
-
-                    <a th:href="'/ProjetDVD/dvd/detail?id=' + ${dvd.id}"
-                       class="voir">
-                        👁️ Voir
-                    </a>
-
-
-                    <!-- ========================= -->
-                    <!-- DVD DE L'UTILISATEUR -->
-                    <!-- ========================= -->
-
-                    <span th:if="${dvd.proprietaire != null
-                  and utilisateurConnecte != null
-                  and dvd.proprietaire.id == utilisateurConnecte.id}">
-
-        <a th:href="'/ProjetDVD/dvd/modifier?id=' + ${dvd.id}"
-           class="modifier">
-            ✏️ Modifier
-        </a>
-
-        <a th:href="'/ProjetDVD/dvd/supprimer?id=' + ${dvd.id}"
-           class="supprimer">
-            🗑️ Supprimer
-        </a>
-
-    </span>
-
-
-                    <!-- ========================= -->
-                    <!-- DVD D'UN AUTRE UTILISATEUR -->
-                    <!-- APPROPRIATION -->
-                    <!-- ========================= -->
-
-                    <a th:if="${dvd.proprietaire != null
-           and utilisateurConnecte != null
-           and dvd.proprietaire.id != utilisateurConnecte.id
-           and (dvd.emprunteur == null
-                or dvd.emprunteur.id != utilisateurConnecte.id)}"
-                       th:href="'/ProjetDVD/dvd/approprier?id=' + ${dvd.id}"
-                       class="btn-prendre-liste">
-
-                        🤝 Prendre
-
-                    </a>
-
-    </span>
-
-                </td>
-
-            </tr>
-
-
-            <!-- ========================= -->
-            <!-- AUCUN DVD -->
-            <!-- ========================= -->
-
-            <tr th:if="${dvds == null or #lists.isEmpty(dvds)}">
-
-                <td colspan="4"
-                    style="text-align:center; padding:30px;">
-
-                    Aucun DVD trouvé.
-
-                </td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
-
+    <div class="result-bar" th:if="${dvds != null and !#lists.isEmpty(dvds)}">
+        <p>
+            <strong th:text="${#lists.size(dvds)}">12</strong> film(s) affiché(s)
+            <span th:if="${totalPages > 1}"> · Page <span th:text="${page}">1</span> sur <span th:text="${totalPages}">2</span></span>
+        </p>
+        <a class="clear-search" th:if="${recherche != null and !#strings.isEmpty(recherche)}"
+           th:href="|${contextPath}/dvd/liste?tri=${tri}|">Effacer la recherche</a>
     </div>
 
+    <div class="empty" th:if="${dvds == null or #lists.isEmpty(dvds)}">
+        <h2>Aucun DVD trouvé</h2>
+        <p th:if="${recherche != null}">Essaie un autre titre ou efface la recherche.</p>
+        <p th:if="${recherche == null}">Ajoute un DVD pour commencer ta collection.</p>
+        <a class="clear-search" th:if="${recherche != null}" th:href="|${contextPath}/dvd/liste?tri=${tri}|">Afficher tous les DVD</a>
+    </div>
+
+    <section class="collection" data-view="gallery" id="collection" aria-label="Films de la collection">
+        <article class="dvd-card" th:each="dvd : ${dvds}">
+            <a class="poster" th:href="|${contextPath}/dvd/detail?id=${dvd.id}|" th:attr="aria-label=|Voir ${dvd.titreFrancais}|">
+                <img th:if="${dvd.imagePochette != null and !#strings.isEmpty(dvd.imagePochette)}"
+                     th:src="${dvd.imagePochette}" th:alt="|Pochette de ${dvd.titreFrancais}|"
+                     loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                <div class="poster-fallback" aria-hidden="true"
+                     th:hidden="${dvd.imagePochette != null and !#strings.isEmpty(dvd.imagePochette)}">
+                    <div><span>▧</span>Pochette indisponible</div>
+                </div>
+            </a>
+            <div class="dvd-content">
+                <div class="dvd-description">
+                    <h2 class="dvd-title"><a th:href="|${contextPath}/dvd/detail?id=${dvd.id}|" th:text="${dvd.titreFrancais}">Titre du DVD</a></h2>
+                    <p class="metadata">
+                        <span th:if="${dvd.anneeSortie != null}" th:text="${dvd.anneeSortie}">2021</span>
+                        <span th:if="${dvd.categorie != null}" th:text="${#strings.replace(#strings.toLowerCase(dvd.categorie.name()), '_', ' ')}">science-fiction</span>
+                        <span th:if="${dvd.format != null and !#strings.isEmpty(dvd.format)}" th:text="${dvd.format}">Blu-ray</span>
+                    </p>
+                </div>
+                <div class="status">
+                    <span class="badge available" th:if="${dvd.emprunteur == null}">Disponible</span>
+                    <span class="badge borrowed" th:if="${dvd.emprunteur != null}" th:text="|En main : ${dvd.emprunteur.prenom}|">En main : Emma</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a class="action view" th:href="|${contextPath}/dvd/detail?id=${dvd.id}|">Voir</a>
+                <!-- Conditions d'origine du projet : seul le propriétaire modifie/supprime. -->
+                <th:block th:if="${dvd.proprietaire != null and utilisateurConnecte != null and dvd.proprietaire.id == utilisateurConnecte.id}">
+                    <a class="action edit" th:href="|${contextPath}/dvd/modifier?id=${dvd.id}|">Modifier</a>
+                    <a class="action remove" th:href="|${contextPath}/dvd/supprimer?id=${dvd.id}|">Supprimer</a>
+                </th:block>
+                <!-- Condition d'appropriation conservée sans modifier les règles du serveur. -->
+                <a class="action take"
+                   th:if="${dvd.proprietaire != null and utilisateurConnecte != null and dvd.proprietaire.id != utilisateurConnecte.id and (dvd.emprunteur == null or dvd.emprunteur.id != utilisateurConnecte.id)}"
+                   th:href="|${contextPath}/dvd/approprier?id=${dvd.id}|">Prendre</a>
+            </div>
+        </article>
+    </section>
+
+    <nav class="pagination" aria-label="Pagination" th:if="${totalPages > 1}">
+        <a class="button" th:if="${aPagePrecedente}"
+           th:href="${contextPath + '/dvd/liste?page=' + pagePrecedente + '&amp;tri=' + tri + (recherche != null ? '&amp;q=' + #uris.escapeQueryParam(recherche) : '')}">← Précédent</a>
+        <span class="button disabled" aria-disabled="true" th:unless="${aPagePrecedente}">← Précédent</span>
+        <span class="page-info">Page <strong th:text="${page}">1</strong> sur <strong th:text="${totalPages}">2</strong></span>
+        <a class="button" th:if="${aPageSuivante}"
+           th:href="${contextPath + '/dvd/liste?page=' + pageSuivante + '&amp;tri=' + tri + (recherche != null ? '&amp;q=' + #uris.escapeQueryParam(recherche) : '')}">Suivant →</a>
+        <span class="button disabled" aria-disabled="true" th:unless="${aPageSuivante}">Suivant →</span>
+    </nav>
 </main>
-
+<script>
+    (function () {
+        const collection = document.getElementById('collection');
+        const control = document.getElementById('view-control');
+        const buttons = control.querySelectorAll('[data-set-view]');
+        const preferenceKey = 'projetdvd.collection.view';
+        function setView(mode, save) {
+            const view = mode === 'list' ? 'list' : 'gallery';
+            collection.dataset.view = view;
+            buttons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.setView === view));
+            });
+            if (save) {
+                try { localStorage.setItem(preferenceKey, view); } catch (_) { /* stockage désactivé */ }
+            }
+        }
+        let initial = 'gallery';
+        try { initial = localStorage.getItem(preferenceKey) || 'gallery'; } catch (_) { /* défaut */ }
+        setView(initial, false);
+        control.hidden = false;
+        buttons.forEach(button => button.addEventListener('click', () => setView(button.dataset.setView, true)));
+    })();
+</script>
 </body>
-
 </html>

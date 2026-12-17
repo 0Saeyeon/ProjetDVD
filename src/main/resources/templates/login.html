@@ -1,210 +1,39 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Connexion - Projet DVD</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            font-family: Arial, sans-serif;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #111827,
-                    #1f2937
-                );
-        }
-
-        .login-container {
-
-            width: 100%;
-            max-width: 420px;
-
-            background: white;
-
-            padding: 40px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 15px 40px
-                rgba(0, 0, 0, 0.30);
-        }
-
-        .logo {
-            text-align: center;
-            font-size: 45px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 8px;
-            color: #111827;
-        }
-
-        .description {
-            text-align: center;
-            color: #6b7280;
-            margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-
-            font-weight: bold;
-            color: #374151;
-        }
-
-        input {
-
-            width: 100%;
-            padding: 12px 14px;
-
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-
-            font-size: 15px;
-
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #2563eb;
-        }
-
-        button {
-
-            width: 100%;
-
-            padding: 13px;
-
-            border: none;
-            border-radius: 8px;
-
-            background: #2563eb;
-            color: white;
-
-            font-size: 16px;
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .erreur {
-
-            margin-top: 20px;
-
-            padding: 12px;
-
-            border-radius: 8px;
-
-            background: #fee2e2;
-            color: #b91c1c;
-
-            text-align: center;
-        }
-
-        .footer {
-
-            margin-top: 25px;
-
-            text-align: center;
-
-            font-size: 13px;
-            color: #9ca3af;
-        }
-
-    </style>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion · ProjetDVD</title>
+    <link rel="stylesheet" th:href="${(contextPath != null ? contextPath : '/ProjetDVD') + '/css/projetdvd.css'}" href="/ProjetDVD/css/projetdvd.css">
 </head>
-
-<body>
-
-<div class="login-container">
-
-    <div class="logo">
-        🎬
-    </div>
-
-    <h1>Projet DVD</h1>
-
-    <p class="description">
-        Connectez-vous pour accéder à votre collection de DVD.
-    </p>
-
-
-    <form method="post" action="/ProjetDVD/login">
-
-        <div class="form-group">
-            <label for="identifiant">
-                Prénom ou courriel
-            </label>
-
-            <input type="text"
-                   id="identifiant"
-                   name="identifiant"
-                   th:value="${identifiant}"
-                   placeholder="Ex. Admin ou admin@email.com"
-                   autocomplete="username"
-                   required>
+<body class="login-page">
+<main class="login-shell" th:with="base=${contextPath != null ? contextPath : '/ProjetDVD'}">
+    <section class="login-art" aria-label="Aperçu de la collection">
+        <div class="login-brand"><span class="brand-mark" aria-hidden="true">▶</span> ProjetDVD</div>
+        <div class="login-posters" aria-hidden="true">
+            <img th:src="|${base}/images/posters/avatar.jpg|" alt="">
+            <img th:src="|${base}/images/posters/interstellar.jpg|" alt="">
+            <img th:src="|${base}/images/posters/dune.jpg|" alt="">
         </div>
-
-        <div class="form-group">
-            <label for="motDePasse">Mot de passe</label>
-
-            <input
-                    type="password"
-                    id="motDePasse"
-                    name="motDePasse"
-                    placeholder="Votre mot de passe"
-                    required>
-        </div>
-
-        <button type="submit">
-            Connexion
-        </button>
-
-        <div class="erreur"
-             th:if="${erreur != null}"
-             th:text="${erreur}">
-        </div>
-
-    </form>
-
-
-    <div class="footer">
-        Gestion de collection DVD
-    </div>
-
-</div>
-
+        <h1>Collection DVD</h1>
+    </section>
+    <section class="login-panel">
+        <div class="login-small-brand"><span class="brand-mark" aria-hidden="true">▶</span> ProjetDVD</div>
+        <h2>Connexion</h2>
+        <p>Accédez à votre collection de DVD.</p>
+        <form method="post" th:action="|${base}/login|">
+            <div class="form-group">
+                <label for="identifiant">Prénom ou courriel</label>
+                <input type="text" id="identifiant" name="identifiant" th:value="${identifiant}" placeholder="Prénom ou adresse courriel" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="motDePasse">Mot de passe</label>
+                <input type="password" id="motDePasse" name="motDePasse" placeholder="Votre mot de passe" autocomplete="current-password" required>
+            </div>
+            <div class="error-message" role="alert" th:if="${erreur != null}" th:text="${erreur}"></div>
+            <button class="button primary login-submit" type="submit">Se connecter</button>
+        </form>
+    </section>
+</main>
 </body>
 </html>
